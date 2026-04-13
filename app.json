@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Swing AI",
+    "slug": "swing-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.swingai.app"
+    },
+    "android": {
+      "package": "com.swingai.app"
+    },
+    "plugins": ["expo-image-picker"],
+    "extra": {
+      "eas": {
+        "projectId": "swing-ai-demo"
+      }
+    }
+  }
+}
