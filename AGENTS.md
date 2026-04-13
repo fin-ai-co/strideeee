@@ -32,6 +32,6 @@ No automated test framework is configured. Manual testing is done through the we
 
 ### Gotchas
 
-- The `package.json` on the feature branch does not include web dependencies. Running `npm install` alone is not enough — you must also run `npx expo install react-dom react-native-web @expo/metro-runtime expo-asset` to enable `expo start --web`.
+- Web dependencies (`react-dom`, `react-native-web`, `@expo/metro-runtime`, `expo-asset`) are now in `package.json`. A plain `npm install` is sufficient.
 - The Metro bundler takes ~3–5 seconds for the initial web bundle. Wait for the "Web Bundled" log before loading the page.
 - There are no `.env` files or secrets required.
