@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MessFix AI Preview</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: rgba(255, 255, 255, 0.62);
+      --stroke: rgba(255, 255, 255, 0.75);
+      --text: #152238;
+      --subtext: #5d6b82;
+      --teal: #0ea5a4;
+      --shadow: 0 10px 30px rgba(26, 41, 72, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; color: var(--text); }
+
+    body {
+      background: radial-gradient(circle at 20% 0%, #ffffff 0%, #e9f4fb 45%, #e5eff6 100%);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+
+    .phone {
+      width: 393px;
+      height: 852px;
+      border-radius: 48px;
+      background: linear-gradient(160deg, #f9fcff 0%, #dff1f4 55%, #d6e1f6 100%);
+      box-shadow: 0 20px 60px rgba(10, 18, 35, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .notch {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 126px;
+      height: 34px;
+      border-radius: 20px;
+      background: rgba(20, 24, 35, 0.94);
+      z-index: 2;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      padding: 56px 16px 102px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .title {
+      font-size: 34px;
+      font-weight: 700;
+      margin: 4px 0 18px;
+      letter-spacing: 0.2px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .hero {
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-size: 34px;
+      line-height: 1.07;
+      margin: 0 0 10px;
+      letter-spacing: -0.6px;
+    }
+
+    .hero p {
+      margin: 0 0 14px;
+      color: var(--subtext);
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .primary-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #17c8c6, #0ea5a4);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 15px 12px;
+      min-height: 52px;
+      box-shadow: 0 8px 18px rgba(16, 161, 160, 0.35);
+      cursor: pointer;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 10px 4px 10px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 2px 2px 12px;
+    }
+
+    .chip {
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, 0.52);
+      border-radius: 999px;
+      min-height: 44px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(24, 37, 62, 0.12);
+    }
+
+    .quick-fix, .tip, .fix-item {
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .quick-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bolt {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      background: rgba(255, 209, 71, 0.36);
+    }
+
+    .quick-text h4 { margin: 0; font-size: 16px; }
+    .quick-text p { margin: 3px 0 0; color: var(--subtext); font-size: 13px; }
+
+    .ghost-btn {
+      margin-left: auto;
+      border: 1px solid rgba(20, 75, 92, 0.22);
+      background: rgba(255, 255, 255, 0.58);
+      border-radius: 14px;
+      min-height: 44px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .fix-top { display: flex; gap: 11px; }
+    .thumb {
+      width: 76px;
+      height: 76px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(29, 195, 189, 0.65), rgba(65, 126, 246, 0.56));
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 23px;
+      flex: 0 0 auto;
+    }
+
+    .fix-body h5 { margin: 2px 0 6px; font-size: 15px; }
+    .meta { margin: 0 0 4px; font-size: 12px; color: var(--subtext); }
+
+    .fix-link {
+      margin-top: 10px;
+      width: 100%;
+      min-height: 44px;
+      border-radius: 13px;
+      border: 1px solid rgba(31, 53, 94, 0.18);
+      background: rgba(255, 255, 255, 0.56);
+      font-weight: 600;
+    }
+
+    .chat-head {
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sparkle {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: rgba(18, 180, 179, 0.16);
+      color: var(--teal);
+      font-size: 20px;
+    }
+
+    .chat-head h4 { margin: 0; font-size: 16px; }
+    .chat-head p { margin: 3px 0 0; font-size: 12px; color: var(--subtext); }
+
+    .messages {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 4px 0 16px;
+    }
+
+    .bubble-row {
+      display: flex;
+    }
+
+    .bubble {
+      max-width: 82%;
+      border-radius: 19px;
+      padding: 11px 14px;
+      font-size: 15px;
+      line-height: 1.33;
+      box-shadow: 0 6px 15px rgba(32, 50, 86, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.62);
+    }
+
+    .assistant { background: rgba(255, 255, 255, 0.67); margin-right: auto; }
+    .user { background: rgba(14, 165, 164, 0.92); color: white; margin-left: auto; }
+
+    .time {
+      font-size: 11px;
+      color: var(--subtext);
+      margin-top: 4px;
+    }
+
+    .bubble-row.user-row .time { text-align: right; }
+
+    .composer-wrap {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 94px;
+      padding: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      border: 0;
+      background: transparent;
+      font-size: 27px;
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+    }
+
+    .composer-input {
+      flex: 1;
+      border: 0;
+      min-height: 44px;
+      border-radius: 14px;
+      padding: 0 12px;
+      background: rgba(255, 255, 255, 0.76);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    .send {
+      border: 0;
+      background: transparent;
+      font-size: 28px;
+      color: var(--teal);
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+    }
+
+    .tabbar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 84px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding-top: 8px;
+      background: rgba(248, 251, 255, 0.83);
+      border-top: 1px solid rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .tab {
+      border: 0;
+      background: transparent;
+      font-size: 11px;
+      color: #6b7890;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      gap: 2px;
+      min-width: 66px;
+      min-height: 56px;
+      cursor: pointer;
+    }
+
+    .tab .icon { font-size: 20px; line-height: 1; }
+    .tab.active { color: var(--teal); }
+
+    @media (max-width: 420px) {
+      body { padding: 0; }
+      .phone {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+      }
+      .screen { padding-left: 14px; padding-right: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="notch"></div>
+
+    <div class="screen">
+      <section id="home-view" class="view active">
+        <h1 class="title">MessFix AI</h1>
+
+        <div class="card hero">
+          <h2>Snap any mess.<br />Fix it live.</h2>
+          <p>AI diagnosis + real-time guidance for stains, scuffs, loose hinges, and more.</p>
+          <button class="primary-btn">Snap a Problem</button>
+        </div>
+
+        <p class="section-title">Quick Categories</p>
+        <div class="chips" role="list">
+          <div class="chip">Stains</div>
+          <div class="chip">Hinges</div>
+          <div class="chip">Plants</div>
+          <div class="chip">Scuffs</div>
+          <div class="chip">Appliances</div>
+        </div>
+
+        <div class="card quick-fix">
+          <div class="quick-row">
+            <div class="bolt">⚡</div>
+            <div class="quick-text">
+              <h4>Quick Fix Mode</h4>
+              <p>Get a 60-second emergency protocol</p>
+            </div>
+            <button class="ghost-btn">Start</button>
+          </div>
+        </div>
+
+        <p class="section-title">Recent Fixes</p>
+
+        <div class="card fix-item">
+          <div class="fix-top">
+            <div class="thumb">🖼️</div>
+            <div class="fix-body">
+              <h5>White shirt coffee stain</h5>
+              <p class="meta">✔ Removed 96%</p>
+              <p class="meta">⏱ 12 min saved</p>
+            </div>
+          </div>
+          <button class="fix-link">View Before / After</button>
+        </div>
+
+        <div class="card tip">
+          <h4 style="margin:0 0 6px; color:#205cd7;">Seasonal Alert</h4>
+          <p style="margin:0; font-size:14px; line-height:1.4;">NYC hard water season: run a mineral check before washing delicate fabrics.</p>
+        </div>
+      </section>
+
+      <section id="chat-view" class="view">
+        <h1 class="title" style="font-size:30px; margin-bottom:14px;">AI Chat</h1>
+
+        <div class="card chat-head">
+          <div class="sparkle">✦</div>
+          <div>
+            <h4>Context-Aware Assistant</h4>
+            <p>Linked to: White shirt coffee stain</p>
+          </div>
+        </div>
+
+        <div class="messages">
+          <div class="bubble-row">
+            <div>
+              <div class="bubble assistant">I can help with the current stain fix. Want a vinegar-free option?</div>
+              <div class="time">10:42 AM</div>
+            </div>
+          </div>
+
+          <div class="bubble-row user-row">
+            <div>
+              <div class="bubble user">Yes, I don't have white vinegar. What can I use instead?</div>
+              <div class="time">10:43 AM</div>
+            </div>
+          </div>
+
+          <div class="bubble-row">
+            <div>
+              <div class="bubble assistant">Use diluted dish soap + warm water. I can guide exact pressure and timing.</div>
+              <div class="time">10:43 AM</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="composer" class="card composer-wrap" style="display:none;">
+      <button class="icon-btn" aria-label="Voice input">🎙️</button>
+      <input class="composer-input" placeholder="Ask a follow-up..." />
+      <button class="send" aria-label="Send">➤</button>
+    </div>
+
+    <nav class="tabbar">
+      <button class="tab active" data-view="home-view"><span class="icon">⌂</span>Home</button>
+      <button class="tab" data-view="chat-view"><span class="icon">💬</span>AI Chat</button>
+      <button class="tab" aria-disabled="true"><span class="icon">📷</span>Snap</button>
+      <button class="tab" aria-disabled="true"><span class="icon">🧭</span>Live AR</button>
+    </nav>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab[data-view]');
+    const views = document.querySelectorAll('.view');
+    const composer = document.getElementById('composer');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.view;
+
+        tabs.forEach((t) => t.classList.toggle('active', t === tab));
+        views.forEach((v) => v.classList.toggle('active', v.id === target));
+
+        composer.style.display = target === 'chat-view' ? 'flex' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
